@@ -10,7 +10,7 @@ app.post('/orders', async (req, res) => {
   res.status(201).json(order);
 });
 
-const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+const errorHandler: ErrorRequestHandler = (err: unknown, _req, res, _next) => {
   if (err instanceof ValidationError) {
     const issues = err.issues.map(({ path, message }) => ({ path, message }));
     res.status(err.status).json({ error: err.message, issues });
@@ -20,8 +20,12 @@ const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     res.status(err.status).json({ error: err.message });
     return;
   }
-  // @ts-ignore
-  res.status(500).json({ error: err.message });
+  if (err instanceof SyntaxError) {
+    res.status(400).json({ error: 'Ungültiges JSON' });
+    return;
+  }
+  console.error(err);
+  res.status(500).json({ error: 'Interner Fehler' });
 };
 
 app.use(errorHandler);

@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import { app } from './app.ts';
 import { getConfig } from './config.ts';
 

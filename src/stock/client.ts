@@ -1,4 +1,3 @@
-import { URL } from 'url';
 import * as z from 'zod';
 import { getConfig } from '../config.ts';
 import { OutOfStockError, StockError } from '../errors.ts';

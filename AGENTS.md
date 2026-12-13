@@ -10,5 +10,6 @@
 - Keine neuen Dependencies ohne Rückfrage
 - `async`/`await`, keine Callbacks
 - Node-Module immer mit `node:`-Präfix importieren
-- TypeScript strict, kein `any`, kein `@ts-ignore`
+- TypeScript strict, kein `any`, kein `@ts-ignore` / `@ts-expect-error`
 - Externe Daten sind `unknown` → mit Schema validieren (zod)
+- Lint-Fehler beheben, nie per `eslint-disable` umgehen
