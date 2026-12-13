@@ -1,4 +1,3 @@
-import { v4 as uuid } from 'uuid';
 import { OrderInput } from './schema.ts';
 import { checkStock } from '../stock/client.ts';
 import { ValidationError } from '../errors.ts';
@@ -16,5 +15,5 @@ export async function createOrder(input: unknown): Promise<Order> {
 
   await checkStock(result.data.items);
 
-  return { id: uuid(), ...result.data, createdAt: new Date().toISOString() };
+  return { id: crypto.randomUUID(), ...result.data, createdAt: new Date().toISOString() };
 }

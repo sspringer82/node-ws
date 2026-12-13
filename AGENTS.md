@@ -16,3 +16,5 @@
 - Test-first: erst Tests, dann Implementierung
 - Bestehende Tests nur nach Rückfrage ändern
 - Einzelner Test: `node --test src/orders/orders.test.ts`
+- Vor jeder neuen Dependency: gibt es das in Node?
+- Erlaubte Ausnahmen: zod (Validierung), express

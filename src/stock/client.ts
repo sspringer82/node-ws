@@ -5,12 +5,22 @@ import type { OrderItem } from '../orders/schema.ts';
 
 const StockResponse = z.object({ available: z.boolean() });
 
+async function postToStock(items: readonly OrderItem[]): Promise<Response> {
+  try {
+    return await fetch(new URL('/check', getConfig().stockUrl), {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(items),
+      signal: AbortSignal.timeout(2_000),
+    });
+  } catch (err) {
+    const timedOut = err instanceof Error && err.name === 'TimeoutError';
+    throw new StockError(timedOut ? 'Timeout' : 'nicht erreichbar');
+  }
+}
+
 export async function checkStock(items: readonly OrderItem[]): Promise<void> {
-  const res = await fetch(new URL('/check', getConfig().stockUrl), {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(items),
-  });
+  const res = await postToStock(items);
 
   if (!res.ok) {
     throw new StockError(`HTTP ${String(res.status)}`);

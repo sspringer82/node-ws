@@ -73,6 +73,12 @@ describe('createOrder', () => {
       await assert.rejects(createOrder(validInput), { name: 'StockError' });
     });
 
+    it('meldet einen nicht erreichbaren Lager-Service', async (t) => {
+      t.mock.method(globalThis, 'fetch', () => Promise.reject(new TypeError('fetch failed')));
+
+      await assert.rejects(createOrder(validInput), { name: 'StockError' });
+    });
+
     it('meldet unerwartete Antworten des Lager-Service', async (t) => {
       stockAnswers(t, { stock: 'vielleicht' });
 
