@@ -13,11 +13,14 @@ export async function checkStock(items: readonly OrderItem[]): Promise<void> {
   });
 
   if (!res.ok) {
-    throw new StockError(res.status);
+    throw new StockError(`HTTP ${String(res.status)}`);
   }
 
-  const { available } = StockResponse.parse(await res.json());
-  if (!available) {
+  const answer = StockResponse.safeParse(await res.json());
+  if (!answer.success) {
+    throw new StockError('unerwartete Antwort');
+  }
+  if (!answer.data.available) {
     throw new OutOfStockError();
   }
 }

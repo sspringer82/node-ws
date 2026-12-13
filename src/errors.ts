@@ -33,7 +33,7 @@ export class OutOfStockError extends HttpError {
 export class StockError extends HttpError {
   override name = 'StockError';
 
-  constructor(upstreamStatus: number) {
-    super(502, `Lager-Service antwortet mit ${String(upstreamStatus)}`);
+  constructor(reason: string) {
+    super(502, `Lager-Service: ${reason}`);
   }
 }
