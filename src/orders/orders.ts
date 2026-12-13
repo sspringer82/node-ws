@@ -1,20 +1,11 @@
-import { v4 as uuid } from 'uuid';
-import { OrderInput } from './schema.ts';
-import { checkStock } from '../stock/client.ts';
-import { ValidationError } from '../errors.ts';
+import type { OrderInput } from './schema.ts';
 
 export interface Order extends OrderInput {
   id: string;
   createdAt: string;
 }
 
-export async function createOrder(input: unknown): Promise<Order> {
-  const result = OrderInput.safeParse(input);
-  if (!result.success) {
-    throw new ValidationError(result.error.issues);
-  }
-
-  await checkStock(result.data.items);
-
-  return { id: uuid(), ...result.data, createdAt: new Date().toISOString() };
+// Implementierung bewusst zurückgesetzt: Demo 3 implementiert gegen die Tests.
+export function createOrder(_input: unknown): Promise<Order> {
+  return Promise.reject(new Error('Nicht implementiert'));
 }

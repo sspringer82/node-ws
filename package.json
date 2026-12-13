@@ -10,9 +10,9 @@
     "start": "node --env-file-if-exists=.env src/server.ts",
     "dev": "nodemon src/server.ts",
     "stock": "node tools/stock-mock.ts",
-    "test": "node --test",
+    "test": "node --test src/**/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint",
+    "check": "npm run typecheck && npm run lint && npm test",
     "lint": "eslint --cache ."
   },
   "dependencies": {

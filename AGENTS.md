@@ -13,3 +13,6 @@
 - TypeScript strict, kein `any`, kein `@ts-ignore` / `@ts-expect-error`
 - Externe Daten sind `unknown` → mit Schema validieren (zod)
 - Lint-Fehler beheben, nie per `eslint-disable` umgehen
+- Test-first: erst Tests, dann Implementierung
+- Bestehende Tests nur nach Rückfrage ändern
+- Einzelner Test: `node --test src/orders/orders.test.ts`
