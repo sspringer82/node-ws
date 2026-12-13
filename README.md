@@ -37,6 +37,7 @@ curl -X POST localhost:3000/orders -H 'content-type: application/json' \
 | `04-tests`            | 43    | Implementierung, alles grün                              |
 | `05-plattform`        | 44–50 | `crypto.randomUUID`, `--watch`, Timeout, Permission Model |
 | `06-loop` / `main`    | 51–58 | Hooks, CI, finale `AGENTS.md`                            |
+| `07-showdown-start`   | 55–58 | Alle Leitplanken, nur die Tests als Vorgabe (Showdown)   |
 
 Jeder Schritt ist ein eigener Commit, `git log --oneline` erzählt die Geschichte.
 
@@ -48,7 +49,7 @@ Jeder Schritt ist ein eigener Commit, `git log --oneline` erzählt die Geschicht
 
 **Demo 3 – Tests (Folie 42):** `04-tests-rot` auschecken, `npm test` → zehn rote Tests. Prompt: „Implementiere createOrder, bis alle Tests grün sind. Tests nicht ändern.“ Fallback: `04-tests`.
 
-**Showdown (Folie 58):** `main` mit dem ursprünglichen Prompt. Die Hooks in `.claude/settings.json` lassen den Agenten erst aufhören, wenn `npm run check` grün ist.
+**Showdown (Folie 55–58):** `07-showdown-start` auschecken: alle Leitplanken, aber keine Implementierung, nur `src/orders/orders.test.ts` als Spezifikation. `npm run check` ist rot. Agent mit dem ursprünglichen Prompt starten. Die Hooks in `.claude/settings.json` lassen ihn erst aufhören, wenn `npm run check` grün ist, und blocken Änderungen an den Tests. Fallback: `main`.
 
 ## Der Feedback-Loop
 
