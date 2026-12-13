@@ -18,3 +18,7 @@
 - Einzelner Test: `node --test src/orders/orders.test.ts`
 - Vor jeder neuen Dependency: gibt es das in Node?
 - Erlaubte Ausnahmen: zod (Validierung), express
+
+## Workflow
+- Vor jedem „fertig“: `npm run check` muss grün sein
+- Tests, `tsconfig.json`, `eslint.config.js` und `.claude/settings.json` sind geschützt

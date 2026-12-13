@@ -25,6 +25,11 @@ export default defineConfig(
         'ts-expect-error': true,
         'ts-nocheck': true,
       }],
+      // Tests nicht abschalten, Code fixen
+      'no-restricted-syntax': ['error', {
+        selector: "CallExpression[callee.type='MemberExpression'][callee.property.name=/^(only|skip|todo)$/]",
+        message: 'Keine .only/.skip/.todo in Tests. Behebe die Ursache im Code.',
+      }],
       // test()/describe() aus node:test liefern Promises, die der Runner verwaltet
       '@typescript-eslint/no-floating-promises': ['error', {
         allowForKnownSafeCalls: [
