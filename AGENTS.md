@@ -10,3 +10,5 @@
 - Keine neuen Dependencies ohne Rückfrage
 - `async`/`await`, keine Callbacks
 - Node-Module immer mit `node:`-Präfix importieren
+- TypeScript strict, kein `any`, kein `@ts-ignore`
+- Externe Daten sind `unknown` → mit Schema validieren (zod)

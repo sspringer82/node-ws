@@ -1,18 +1,27 @@
-import express from 'express';
-import { createOrder, ValidationError, OrderInput } from './orders.ts';
+import express, { type ErrorRequestHandler } from 'express';
+import { createOrder } from './orders/orders.ts';
+import { HttpError, ValidationError } from './errors.ts';
 
 export const app = express();
 app.use(express.json());
 
 app.post('/orders', async (req, res) => {
-  try {
-    const order = await createOrder(req.body as OrderInput);
-    res.status(201).json(order);
-  } catch (err: any) {
-    if (err instanceof ValidationError) {
-      res.status(400).json({ error: err.message });
-    } else {
-      res.status(500).json({ error: err.message });
-    }
-  }
+  const order = await createOrder(req.body);
+  res.status(201).json(order);
 });
+
+const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+  if (err instanceof ValidationError) {
+    const issues = err.issues.map(({ path, message }) => ({ path, message }));
+    res.status(err.status).json({ error: err.message, issues });
+    return;
+  }
+  if (err instanceof HttpError) {
+    res.status(err.status).json({ error: err.message });
+    return;
+  }
+  // @ts-ignore
+  res.status(500).json({ error: err.message });
+};
+
+app.use(errorHandler);
